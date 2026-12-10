@@ -55,3 +55,11 @@ pub enum LeftError {
     #[error("X failed status error.")]
     XFailedStatus,
 }
+
+// KeySym is a c_ulong, which is only 32 bits wide on 32-bit targets. There
+// u32::try_from() can never fail, and its error type is Infallible.
+impl From<std::convert::Infallible> for LeftError {
+    fn from(never: std::convert::Infallible) -> Self {
+        match never {}
+    }
+}
